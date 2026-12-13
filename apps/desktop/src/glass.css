@@ -1,0 +1,381 @@
+:root {
+  --glass-canvas:
+    radial-gradient(ellipse at 90% -12%, rgb(105 185 157 / .32), transparent 58%),
+    radial-gradient(ellipse at 48% 105%, rgb(50 106 103 / .28), transparent 63%),
+    radial-gradient(ellipse at 2% 26%, rgb(81 115 131 / .20), transparent 54%),
+    linear-gradient(135deg, #162421, #0d1817 65%, #101e1c);
+  --glass-fill: rgb(26 42 39 / .68);
+  --glass-chrome: rgb(20 35 32 / .82);
+  --glass-input: rgb(11 22 20 / .74);
+  --glass-edge: rgb(206 243 231 / .24);
+  --glass-reflection: rgb(198 255 233 / .19);
+  --glass-rim: rgb(232 255 244 / .34);
+  --glass-sheen: radial-gradient(ellipse at 10% 0%, rgb(213 253 236 / .11), transparent 60%),
+    linear-gradient(142deg, rgb(209 247 232 / .12), rgb(144 190 185 / .035) 44%, transparent 78%);
+  --glass-shadow: inset 0 1px 0 rgb(241 255 250 / .16), inset 0 -1px 0 rgb(2 17 13 / .22), 0 7px 22px rgb(3 14 12 / .16);
+  --glass-lift: inset 0 1px 0 rgb(241 255 250 / .16), 0 18px 48px rgb(3 14 12 / .30);
+  --glass-primary: linear-gradient(152deg, #d3f1e7, #a2dcc8 62%, #91c9b9);
+  --glass-hero: linear-gradient(135deg, #28594e, #1d443e 48%, #183730);
+  --glass-hero-text: #f3fbf7;
+  --glass-hero-muted: #d3eae3;
+}
+
+:root[data-theme='light'] {
+  --glass-canvas:
+    radial-gradient(ellipse at 92% -12%, rgb(137 208 186 / .48), transparent 62%),
+    radial-gradient(ellipse at 46% 105%, rgb(131 187 198 / .22), transparent 68%),
+    radial-gradient(ellipse at 0% 26%, rgb(172 193 231 / .36), transparent 57%),
+    linear-gradient(135deg, #eef4f3, #ebf4ed 68%, #f5f8ee);
+  --glass-fill: rgb(255 255 255 / .54);
+  --glass-chrome: rgb(246 253 250 / .76);
+  --glass-input: rgb(255 255 255 / .76);
+  --glass-edge: rgb(46 101 85 / .22);
+  --glass-reflection: rgb(255 255 255 / .65);
+  --glass-rim: rgb(255 255 255 / .9);
+  --glass-sheen: radial-gradient(ellipse at 10% 0%, rgb(255 255 255 / .4), transparent 65%),
+    linear-gradient(142deg, rgb(255 255 255 / .67), rgb(252 255 255 / .21) 46%, transparent 82%);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 7px 22px rgb(33 71 60 / .075);
+  --glass-lift: inset 0 1px 0 rgb(255 255 255 / .95), 0 18px 48px rgb(33 71 60 / .17);
+  --glass-primary: linear-gradient(150deg, #296859, #1b5147 63%, #16463d);
+  --glass-hero: linear-gradient(128deg, #d9eee8, #c0e0d7 55%, #cbdfe8);
+  --glass-hero-text: #142f29;
+  --glass-hero-muted: #365951;
+}
+
+:root :is(.vox-app, .vox-login-main, .vox-preview-loading) { background: var(--glass-canvas); }
+:root .vox-app .vox-workspace { background: transparent; }
+
+:root :is(.vox-app .vox-sidebar, .vox-topbar, .vox-preview-status, .vox-mobile-nav) {
+  background: var(--glass-sheen), var(--glass-chrome);
+  border-color: var(--glass-edge);
+}
+
+.vox-topbar { box-shadow: var(--glass-shadow); z-index: 1; }
+.vox-mobile-nav { color: var(--foreground); }
+
+.vox-login-card,
+.vox-glass-dialog,
+.vox-workspace :is(div, section, article):is(.bg-card, .bg-white, .fin-card, [class*='bg-[#F9F9F9]']),
+.vox-workspace :is(.vox-metric, .vox-dashboard-link) {
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-shadow);
+}
+
+:root[data-theme] .vox-workspace :is(div, section, article):is(.bg-white, [class*='bg-[#F9F9F9]']) {
+  background-color: var(--glass-fill) !important;
+}
+
+.vox-login-card,
+.vox-glass-dialog {
+  background-color: var(--glass-chrome);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-lift);
+}
+
+.vox-login-card {
+  width: min(100%, 30rem);
+  padding: clamp(1.05rem, 3.2vw, 2.45rem);
+  border-radius: 1.5rem;
+  color: var(--foreground);
+}
+
+:root[data-theme] .vox-workspace :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea) {
+  background-color: var(--glass-input) !important;
+}
+
+.vox-liquid-surface {
+  --glass-light-x: 25;
+  --glass-light-y: 0;
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse at calc(var(--glass-light-x) * 1%) calc(var(--glass-light-y) * 1%), var(--glass-reflection), transparent 58%) padding-box,
+    linear-gradient(145deg, var(--glass-chrome), var(--glass-fill)) padding-box,
+    linear-gradient(145deg, var(--glass-rim), var(--glass-edge) 38%, var(--glass-edge) 75%, var(--glass-rim)) border-box;
+}
+
+.vox-login-form input {
+  background: var(--glass-sheen), var(--glass-input);
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / .08);
+}
+
+.vox-workspace :is(.vox-metric, .vox-dashboard-link, .fin-card) {
+  border-color: var(--glass-edge);
+}
+
+.vox-theme-toggle, :is(.vox-app, .vox-login) button.bg-primary {
+  border: 1px solid var(--glass-edge);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .vox-liquid-surface { background: var(--card); border-color: var(--input); }
+}
+
+
+.vox-nav-indicator,
+.vox-login-lock,
+.vox-workspace-avatar,
+.vox-metric-icon {
+  background-image: var(--glass-sheen);
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+}
+
+:root[data-theme] .vox-theme-toggle {
+  background: var(--glass-sheen), var(--glass-fill);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+:is(.vox-app, .vox-login, .vox-preview-loading) button.bg-primary {
+  background-image: var(--glass-primary);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .30), 0 4px 11px rgb(8 33 26 / .12);
+}
+
+.vox-dashboard-hero {
+  background: var(--glass-hero);
+  color: var(--glass-hero-text);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+.vox-dashboard-hero::before {
+  background: linear-gradient(145deg, transparent 38%, rgb(239 255 253 / .22) 67%, transparent 92%),
+    radial-gradient(ellipse at 94% 4%, rgb(238 255 252 / .25), transparent 62%);
+}
+
+.vox-dashboard-hero :is(p, .vox-editorial-label, .vox-connection-state) { color: var(--glass-hero-muted); }
+.vox-dashboard-hero .vox-editorial-label span { background: currentColor; }
+.vox-connection-card { background: var(--glass-sheen), rgb(11 31 25 / .27); }
+.vox-connection-card:hover { background: var(--glass-sheen), rgb(11 31 25 / .38); }
+
+:root[data-theme='light'] .vox-dashboard-hero :is(.vox-connection-card, .vox-hero-button) {
+  border-color: var(--glass-edge);
+  background: var(--glass-sheen), rgb(255 255 255 / .35);
+}
+
+:root[data-theme='light'] .vox-dashboard-hero .vox-hero-button[data-emphasis='true'] {
+  background: var(--glass-primary);
+  color: var(--primary-foreground);
+}
+
+:root[data-theme='light'] .vox-connection-card .vox-connection-dot { background: #996029; }
+:root[data-theme='light'] .vox-connection-card .vox-connection-dot[data-online='true'] { background: #238253; }
+:root[data-theme='light'] .vox-connection-card .vox-connection-dot[data-online='pending'] { background: #65756e; }
+:root[data-theme='light'] .vox-app .text-red-200 { color: #861b34; }
+
+:root[data-theme] .vox-toast { background: var(--glass-sheen), var(--glass-chrome); }
+.vox-voice-signal { background: var(--glass-sheen), var(--glass-input); }
+
+@media (min-width: 48rem) {
+  .vox-login-visual::after {
+    background: linear-gradient(180deg, rgb(15 43 36 / .65), rgb(16 47 47 / .13) 37%, rgb(12 34 31 / .88) 83%, #112c28),
+      linear-gradient(130deg, rgb(10 36 31 / .55), transparent 64%, rgb(143 215 204 / .22));
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  :is(.vox-topbar, .vox-mobile-nav, .vox-login-card, .vox-glass-dialog, .vox-toast) {
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vox-preview-loading .vox-glass-dialog { animation: vox-glass-appear .32s ease-out both; }
+  @keyframes vox-glass-appear { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :root[data-theme='light'] {
+    --glass-canvas: var(--background);
+    --glass-fill: var(--card);
+    --glass-chrome: var(--card);
+    --glass-input: var(--background);
+    --glass-sheen: none;
+    --glass-primary: none;
+    --glass-edge: var(--input);
+  }
+  :is(.vox-topbar, .vox-mobile-nav, .vox-login-card, .vox-glass-dialog, .vox-toast) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-theme='light'] .vox-dashboard-hero .vox-hero-button[data-emphasis='true'] { background: var(--primary); }
+}
+
+/* Preserve access to sign-in, endpoint and error controls at short heights. */
+@media (max-height: 760px) {
+  .vox-login-intro { margin-bottom: .8rem; }
+  .vox-login-lock, .vox-login-note { display: none; }
+  .vox-login-form { gap: .65rem; }
+  .vox-login-form input, .vox-login-submit { height: 2.75rem; }
+  .vox-login-card { padding: clamp(.85rem, 3dvh, 1.6rem); }
+}
+@media (max-width: 47.999rem) {
+  :root .vox-login-main {
+    padding-top: max(3.75rem, calc(env(safe-area-inset-top) + 3rem));
+    background: color-mix(in srgb, var(--background) 62%, transparent);
+  }
+}
+
+@media (max-height: 620px) {
+  :root .vox-login-main { padding-block: max(54px, calc(env(safe-area-inset-top) + 48px)) max(8px, env(safe-area-inset-bottom)); }
+  .vox-login-toolbar { top: max(6px, env(safe-area-inset-top)); }
+  .vox-login-card { padding: 12px; }
+  .vox-login-intro h1 { font-size: clamp(1.85rem, 5dvh, 2.4rem); }
+  .vox-login-intro p { display: none; }
+  .vox-login-form { gap: 8px; }
+  .vox-login-form label { gap: 4px; }
+  :root .vox-login :is(.vox-login-form input, .vox-login-submit, .vox-login-endpoint button) { height: 44px; min-height: 44px; }
+}
+@media (max-height: 430px) and (min-width: 34rem) {
+  .vox-login-form:has(#login-email) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vox-login-form :is(.vox-login-submit, .vox-login-endpoint) { grid-column: 1 / -1; }
+  .vox-login-endpoint:has(#server-endpoint-panel) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+  }
+  .vox-login-visual { display: none; }
+  .vox-login { grid-template-columns: minmax(0, 1fr); }
+  .vox-login-toolbar > div:first-child { display: block; }
+  .vox-login-toolbar { justify-content: space-between; }
+}
+
+@media (max-height: 30rem) {
+  .vox-login-visual { display: none; }
+  .vox-login { grid-template-columns: minmax(0, 1fr); }
+  .vox-login-toolbar > div:first-child { display: block; }
+  .vox-login-toolbar { justify-content: space-between; }
+}
+
+/* Glass hover feedback for interactive controls and their surrounding surfaces. */
+:root {
+  --glass-hover-tint: rgb(134 226 193 / .12);
+  --glass-hover-rim: rgb(180 248 222 / .32);
+  --glass-bubble-fill: linear-gradient(165deg, rgb(204 255 235 / .19), rgb(101 208 170 / .15));
+  --glass-hover-shine: rgb(226 255 245 / .16);
+  --glass-hover-shadow: inset 0 0 0 1px var(--glass-hover-rim),
+    inset 0 2px 0 var(--glass-hover-shine),
+    inset 0 0 0 100vmax var(--glass-hover-tint),
+    0 4px 12px rgb(6 27 22 / .12);
+}
+
+:root[data-theme='light'] {
+  --glass-hover-tint: rgb(51 141 111 / .105);
+  --glass-hover-rim: rgb(42 112 89 / .23);
+  --glass-bubble-fill: linear-gradient(165deg, rgb(58 145 106 / .16), rgb(58 145 106 / .22));
+  --glass-hover-shine: rgb(255 255 255 / .72);
+}
+
+:where(.vox-app, .vox-login, .vox-glass-dialog, .vox-mobile-nav, .vox-toast) :is(button, a[href], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.vox-app, .vox-login, .vox-glass-dialog, .vox-mobile-nav, .vox-toast) :where(
+    button:not(:disabled, [aria-disabled='true']),
+    a[href]:not([aria-disabled='true']),
+    input:not(:disabled, [type='checkbox'], [type='radio'], [type='file'], [type='hidden']),
+    select:not(:disabled), textarea:not(:disabled), summary,
+    [role='button']:not([aria-disabled='true'])
+  ):hover,
+  :is(.vox-app, .vox-login, .vox-glass-dialog, .vox-mobile-nav, .vox-toast) button.bg-primary:not(:disabled, [aria-disabled='true']):hover,
+  .vox-nav-link:hover .vox-nav-indicator,
+  :is(.vox-workspace, .vox-login, .vox-glass-dialog) :where(
+    .bg-card, .fin-card, .vox-metric, .vox-login-card, .vox-dashboard-hero,
+    .border.rounded-lg, .border.rounded-xl, .border.rounded-2xl, details
+  ):hover {
+    box-shadow: var(--glass-hover-shadow);
+  }
+
+  .vox-nav-link:hover { border-radius: 1rem; }
+  .vox-nav-link:hover .vox-nav-indicator { border-radius: inherit; }
+  .vox-app :is(.vox-glass-bubble, .vox-nav-link):hover {
+    background-image: var(--glass-bubble-fill);
+    box-shadow: inset 0 1px 0 var(--glass-hover-rim), 0 3px 12px rgb(6 27 22 / .09);
+  }
+
+  .vox-workspace .vox-glass-row:is(:hover, :focus-within) {
+    border-radius: 16px;
+    background-image: var(--glass-bubble-fill);
+    box-shadow: inset 0 1px var(--glass-hover-rim);
+  }
+
+  @media (min-width: 48rem) {
+    .vox-workspace .vox-glass-row:is(:hover, :focus-within) {
+      background-image: none;
+      box-shadow: none;
+    }
+    .vox-glass-row:is(:hover, :focus-within) > td {
+      background-image: var(--glass-bubble-fill);
+      box-shadow: inset 0 1px var(--glass-hover-rim);
+    }
+    .vox-glass-row:is(:hover, :focus-within) > td:first-child { border-radius: 16px 0 0 16px; }
+    .vox-glass-row:is(:hover, :focus-within) > td:last-child { border-radius: 0 16px 16px 0; }
+  }
+  :is(.vox-app, .vox-glass-dialog) input:is([type='checkbox'], [type='radio']):not(:disabled):hover {
+    outline: 3px solid var(--glass-hover-rim);
+    outline-offset: 2px;
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.vox-app, .vox-login, .vox-glass-dialog, .vox-mobile-nav, .vox-toast) :where(a[href], input, select, textarea, summary, [role='button'], details,
+    .bg-card, .fin-card, .vox-metric, .vox-login-card, .vox-dashboard-hero,
+    .border.rounded-lg, .border.rounded-xl, .border.rounded-2xl) {
+    transition: box-shadow .18s ease-out, background-color .18s ease-out, border-color .18s ease-out;
+  }
+
+  .vox-nav-link, .vox-nav-link .vox-nav-indicator {
+    transition: box-shadow .18s ease-out, background-color .18s ease-out, border-radius .18s ease-out, color .18s ease-out;
+  }
+}
+
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme='light'] {
+    --glass-hover-shadow: inset 0 0 0 1px var(--ring);
+    --glass-hover-tint: var(--accent);
+    --glass-bubble-fill: linear-gradient(var(--accent), var(--accent));
+  }
+}
+
+.vox-login-card.vox-signup-card { padding: clamp(12px, 2.5dvh, 26px); }
+.vox-signup-card .vox-login-intro { margin-bottom: 12px; }
+.vox-signup-card :is(.vox-login-lock, .vox-login-note) { display: none; }
+.vox-signup-card .vox-login-intro h1 { font-size: clamp(1.65rem, 3.8vw, 2.5rem); }
+.vox-signup-card .vox-login-intro p { margin-top: .35rem; }
+.vox-login-form.vox-signup-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.vox-signup-form label { min-width: 0; gap: 3px; align-content: end; }
+.vox-login .vox-signup-form :is(input, select) { height: 44px; min-height: 44px; min-width: 0; }
+.vox-signup-caption, .vox-signup-actions { grid-column: 1 / -1; }
+.vox-signup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vox-signup-actions button { min-height: 44px; height: auto; margin: 0; }
+.vox-signup-actions button[type='submit'] { flex: 1; justify-content: center; }
+
+@media (max-width: 32rem) {
+  .vox-signup-form label { font-size: .75rem; }
+  .vox-signup-actions button { padding-inline: 8px; white-space: normal; }
+}
+
+.vox-login .vox-login-card { padding: clamp(12px, 2.4dvh, 24px); }
+.vox-login .vox-login-intro { margin-bottom: clamp(8px, 2dvh, 16px); }
+.vox-login .vox-login-intro h1 { font-size: clamp(1.6rem, min(4vw, 6dvh), 2.5rem); }
+.vox-login .vox-login-intro p { margin-top: 5px; }
+.vox-login .vox-login-form { gap: 8px; }
+.vox-login .vox-login-form label { gap: 3px; }
+.vox-login .vox-login-form :is(input, select) { height: 44px; min-height: 44px; }
+.vox-login .vox-login-submit { min-height: 44px; height: auto; margin: 0; }
+.vox-signup-form select { padding-inline: 8px; }
+.vox-signup-actions { flex-wrap: nowrap; }
+.vox-signup-actions button { min-width: 0; }
+
+.vox-login .vox-login-card:not(.vox-signup-card) { width: min(100%, 24rem); }
+@media (min-height: 38rem) {
+  .vox-login .vox-login-card:not(.vox-signup-card) { padding: clamp(20px, 4dvh, 36px) clamp(18px, 3vw, 30px); }
+  .vox-login-card:not(.vox-signup-card) .vox-login-form { gap: clamp(12px, 2dvh, 18px); }
+  .vox-login-card:not(.vox-signup-card) .vox-login-intro { margin-bottom: clamp(16px, 3dvh, 24px); }
+}

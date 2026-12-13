@@ -1,0 +1,530 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --primary: #a2e5c9;
+  --secondary: #23352f;
+  --primary-50: #101612;
+  --secondary-50: rgb(1 255 102 / 0.5);
+  --primary-light: rgb(255 255 255 / 0.1);
+  --secondary-light: rgb(1 255 102 / 0.12);
+  --fontheading: "Geist Variable", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+  --fontbody: var(--fontheading);
+  --card-shadow: 0 2px 4px rgb(0 0 0 / 0.12);
+
+  --background: #111916;
+  --foreground: #ecf3ee;
+  --card: #18231f;
+  --card-foreground: #ecf3ee;
+  --popover: #18231f;
+  --popover-foreground: #ecf3ee;
+  --primary-foreground: #122d25;
+  --secondary-foreground: #e7f1eb;
+  --muted: #20302a;
+  --muted-foreground: #a6b8ae;
+  --accent: #2b4037;
+  --accent-foreground: #c1e8d6;
+  --destructive: #d80035;
+  --destructive-foreground: #fff5f7;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #8dcab2;
+  --radius: 0.75rem;
+  --page-gutter: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--fontbody);
+  accent-color: var(--primary);
+  caret-color: var(--primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--fontheading);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.vox-section-title {
+  font-family: var(--fontheading);
+  font-size: clamp(1.65rem, 1.15rem + 1.45vw, 2.3rem);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+
+.vox-app .font-mono {
+  font-family: var(--fontbody);
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  border-radius: 0.75rem;
+}
+
+/* Authenticated workspaces reuse the login screen's inky black, carbon card,
+   and electric-green palette so navigation between states feels intentional. */
+.vox-sidebar {
+  background: #050806;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vox-topbar {
+  background: #090e0a;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.vox-app {
+  height: 100vh;
+  height: 100dvh;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+.vox-mobile-nav {
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+.vox-workspace {
+  background: var(--background);
+  padding: var(--page-gutter);
+  padding-bottom: max(var(--page-gutter), env(safe-area-inset-bottom));
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 39.999rem) {
+  .vox-workspace { --page-gutter: 0.875rem; }
+  .vox-login-main {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (pointer: coarse), (max-width: 39.999rem) {
+  .vox-workspace :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea),
+  .vox-login input {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.75rem;
+    font-size: max(1rem, 16px);
+  }
+}
+
+.vox-preview-flag {
+  border: 1px solid var(--border);
+  background: var(--accent);
+  border-radius: 999px;
+  color: var(--accent-foreground);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  text-transform: uppercase;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070a08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #344237;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7d70;
+}
+
+/* The feature workspaces were built with utility classes before the visual
+   system was finalised. These scoped bridges map their light surfaces onto the
+   same surface scale as the login screen without weakening semantic warning or
+   error states. */
+.vox-workspace .bg-white,
+.vox-workspace [class*="bg-[#F9F9F9]"] {
+  background-color: var(--card) !important;
+}
+
+.vox-workspace [class*="bg-[#F9FFFB]"] {
+  background-color: #112419 !important;
+}
+
+.vox-workspace .text-black,
+.vox-workspace [class*="text-[#1d1d1d]"] {
+  color: var(--foreground) !important;
+}
+
+.vox-workspace [class*="text-[#555555]"],
+.vox-workspace [class*="text-[#979797]"] {
+  color: var(--muted-foreground) !important;
+}
+
+.vox-workspace [class*="border-[#eeeeee]"],
+.vox-workspace [class*="border-[#e5e5e5]"],
+.vox-workspace [class*="border-[#d4d4d4]"] {
+  border-color: rgb(255 255 255 / 0.12) !important;
+}
+
+.vox-workspace input:not([type='checkbox']),
+.vox-workspace select,
+.vox-workspace textarea {
+  background-color: var(--background) !important;
+  border-color: rgb(255 255 255 / 0.16) !important;
+  color: var(--foreground) !important;
+}
+
+.vox-workspace input::placeholder,
+.vox-workspace textarea::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+.vox-workspace select option {
+  background: #101612;
+  color: #f4faf5;
+}
+
+.vox-workspace select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 1.75rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1rem) 50%, calc(100% - 0.75rem) 50%;
+  background-size: 0.25rem 0.25rem;
+  background-repeat: no-repeat;
+}
+
+.vox-workspace .bg-amber-50 {
+  background-color: rgb(245 158 11 / 0.12) !important;
+}
+
+.vox-workspace .bg-red-50 {
+  background-color: rgb(216 0 53 / 0.12) !important;
+}
+
+.vox-workspace .divide-\[\#eeeeee\] > :not(:last-child) {
+  border-color: rgb(255 255 255 / 0.1) !important;
+}
+
+/* Light mode keeps the same hierarchy and green action language while lifting
+   every product surface—not just the page canvas—into a calm paper palette. */
+:root[data-theme='light'] {
+  --primary: #175344;
+  --secondary: #e7efe9;
+  --primary-50: #eff8f1;
+  --secondary-50: rgb(1 217 90 / 0.22);
+  --primary-light: rgb(16 42 26 / 0.12);
+  --secondary-light: rgb(1 217 90 / 0.12);
+  --card-shadow: 0 2px 5px rgb(18 42 32 / 0.06);
+
+  --background: #f4f6f1;
+  --foreground: #162821;
+  --card: #ffffff;
+  --card-foreground: #132219;
+  --popover: #ffffff;
+  --popover-foreground: #132219;
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #06220e;
+  --muted: #edf1eb;
+  --muted-foreground: #53695e;
+  --accent: #dbece3;
+  --accent-foreground: #164d40;
+  --destructive-foreground: #7b1028;
+  --border: rgb(16 42 26 / 0.14);
+  --input: rgb(16 42 26 / 0.2);
+  --ring: #307763;
+}
+
+:root[data-theme='light'] body {
+  accent-color: #00a847;
+  caret-color: #00a847;
+}
+
+:root[data-theme='light'] .vox-sidebar {
+  background: #ffffff;
+  color: #526259;
+}
+
+:root[data-theme='light'] .vox-topbar {
+  background: #ffffff;
+  border-bottom-color: rgb(16 42 26 / 0.12);
+  color: #132219;
+}
+
+:root[data-theme='light'] .vox-workspace {
+  background: var(--background);
+  color: #132219;
+}
+
+:root[data-theme='light'] .vox-preview-flag {
+  border-color: #00a847;
+  background: rgb(1 217 90 / 0.1);
+  color: #087335;
+}
+
+:root[data-theme='light'] .vox-theme-toggle {
+  border-color: rgb(16 42 26 / 0.16);
+  background: #ffffff;
+  color: #132219;
+}
+
+:root[data-theme='light'] .vox-theme-toggle:hover {
+  border-color: rgb(0 168 71 / 0.58);
+  background: #eff8f1;
+}
+
+:root[data-theme='light'] .vox-theme-toggle [class*="text-[#8dffbd]"] {
+  color: #087335 !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="bg-[#070a08]"],
+:root[data-theme='light'] .vox-preview-loading [class*="bg-[#070a08]"] {
+  background-color: var(--background) !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="bg-[#101612]"],
+:root[data-theme='light'] .vox-preview-loading [class*="bg-[#101612]"] {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="bg-[#080d0a]"] {
+  background-color: #fbfefc !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="bg-[#112419]"],
+:root[data-theme='light'] .vox-app [class*="bg-[#132219]"],
+:root[data-theme='light'] .vox-app [class*="bg-[#162119]"] {
+  background-color: #edf7ef !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="text-[#f4faf5]"],
+:root[data-theme='light'] .vox-preview-loading [class*="text-[#f4faf5]"] {
+  color: #132219 !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="text-[#a7b5ab]"],
+:root[data-theme='light'] .vox-app [class*="text-[#718078]"] {
+  color: var(--muted-foreground) !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="text-[#8dffbd]"] {
+  color: #087335 !important;
+}
+
+:root[data-theme='light'] .vox-app [class*="border-white/"],
+:root[data-theme='light'] .vox-preview-loading [class*="border-white/"] {
+  border-color: rgb(16 42 26 / 0.14) !important;
+}
+
+:root[data-theme='light'] .vox-app [class~="bg-white/5"],
+:root[data-theme='light'] .vox-app [class~="bg-white/8"],
+:root[data-theme='light'] .vox-app [class~="bg-white/10"] {
+  background-color: #edf4ee !important;
+}
+
+:root[data-theme='light'] .vox-sidebar [class*="text-white"] {
+  color: #526259 !important;
+}
+
+:root[data-theme='light'] .vox-sidebar [class*="hover:text-white"]:hover {
+  color: #132219 !important;
+}
+
+:root[data-theme='light'] .vox-sidebar [class*="hover:bg-white/"]:hover {
+  background-color: #edf7ef !important;
+}
+
+:root[data-theme='light'] .vox-sidebar [class*="border-white/"] {
+  border-color: rgb(16 42 26 / 0.11) !important;
+}
+
+:root[data-theme='light'] .vox-workspace .bg-white,
+:root[data-theme='light'] .vox-workspace [class*="bg-[#F9F9F9]"] {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme='light'] .vox-workspace [class*="bg-[#F9FFFB]"] {
+  background-color: #eff8f1 !important;
+}
+
+:root[data-theme='light'] .vox-workspace .text-black,
+:root[data-theme='light'] .vox-workspace [class*="text-[#1d1d1d]"] {
+  color: #132219 !important;
+}
+
+:root[data-theme='light'] .vox-workspace [class*="text-[#555555]"],
+:root[data-theme='light'] .vox-workspace [class*="text-[#979797]"] {
+  color: var(--muted-foreground) !important;
+}
+
+:root[data-theme='light'] .vox-workspace [class*="border-[#eeeeee]"],
+:root[data-theme='light'] .vox-workspace [class*="border-[#e5e5e5]"],
+:root[data-theme='light'] .vox-workspace [class*="border-[#d4d4d4]"] {
+  border-color: rgb(16 42 26 / 0.14) !important;
+}
+
+:root[data-theme='light'] .vox-workspace input:not([type='checkbox']),
+:root[data-theme='light'] .vox-workspace select,
+:root[data-theme='light'] .vox-workspace textarea {
+  background-color: #ffffff !important;
+  border-color: rgb(16 42 26 / 0.2) !important;
+  color: #132219 !important;
+}
+
+:root[data-theme='light'] .vox-workspace input::placeholder,
+:root[data-theme='light'] .vox-workspace textarea::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='light'] .vox-workspace select option {
+  background: #ffffff;
+  color: #132219;
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: #b4c6ba;
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: #718c79;
+}
+
+.vox-toast-stack { position: fixed; bottom: 24px; right: 24px; z-index: 80; display: grid; gap: 8px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.vox-toast { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #24834b; border-radius: 12px; background: #101c14; color: #edfff2; box-shadow: 0 8px 30px #0003; pointer-events: auto; font-size: 13px; }
+.vox-toast svg { flex-shrink: 0; color: #01ff66; }
+.vox-toast button { margin-left: auto; padding: 8px; cursor: pointer; }
+:root[data-theme='light'] .vox-toast { background: #f1fff5; color: #173c25; }
+.vox-scroll-progress { height: 2px; flex-shrink: 0; background: var(--primary); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vox-scroll-reveal.vox-revealed { animation: vox-scroll-enter .28s cubic-bezier(.2, .7, .25, 1) both; }
+  [role='alert'] { animation: vox-error-shake .26s ease-out; }
+
+  :is(.vox-workspace, .vox-login, .vox-topbar, .vox-sidebar) button,
+  .vox-dashboard-link {
+    transition: translate .16s ease-out, box-shadow .18s ease-out, background-color .18s ease-out, border-color .18s ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.vox-workspace, .vox-login, .vox-topbar, .vox-sidebar) button:not(:disabled):hover,
+    .vox-dashboard-link:hover {
+      translate: 0 -1px;
+    }
+
+    :is(.vox-workspace, .vox-login) button.bg-primary:not(:disabled):hover,
+    .vox-dashboard-link:hover { box-shadow: var(--glass-lift); }
+
+    :is(.vox-workspace, .vox-login, .vox-topbar, .vox-sidebar) button:not(:disabled):active {
+      translate: 0 1px;
+    }
+  }
+}
+@keyframes vox-scroll-enter {
+  from { opacity: .9; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes vox-error-shake { 0%, 100% { translate: 0; } 25% { translate: -3px; } 75% { translate: 3px; } }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.vox-visual-tile {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(28, 184, 101, .28);
+  border-radius: 14px;
+  background: radial-gradient(circle, #123d2a, #091510 72%);
+}
+.vox-visual-fallback { color: #47d492; width: 28px; height: 28px; opacity: .42; }
+.vox-visual-layer, .vox-engine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vox-engine-canvas { display: grid; place-items: center; }
+.vox-engine-canvas canvas { display: block; max-width: 100%; max-height: 100%; }
+.vox-visual-select {
+  width: 100%;
+  margin-top: .5rem;
+  padding: .4rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  background: var(--card);
+  font-size: .75rem;
+}
+.vox-visual-select:focus-visible { outline: 2px solid #22ad62; outline-offset: 2px; }

@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: voxinvoice_db
+      POSTGRES_USER: voxinvoice_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the database administration password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voxinvoice_user -d voxinvoice_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${MIGRATION_DATABASE_URL:?Set a separate PostgreSQL migration URL}
+    command: ["pnpm", "--filter", "@voxinvoice/backend", "prisma:migrate"]
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set a restricted runtime database URL}
+      MIGRATION_DATABASE_URL: ""
+      POSTGRES_PASSWORD: ""
+      HOST: 0.0.0.0
+      PDF_STORAGE_DIR: /app/generated-pdfs
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - pdfs:/app/generated-pdfs
+
+volumes:
+  pgdata:
+  pdfs:

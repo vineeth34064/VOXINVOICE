@@ -1,0 +1,48 @@
+{
+  "name": "@voxinvoice/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./hash": {
+      "types": "./dist/hash.d.ts",
+      "import": "./dist/hash.js"
+    },
+    "./tally-masters": {
+      "types": "./dist/tally-masters.d.ts",
+      "import": "./dist/tally-masters.js"
+    },
+    "./tally-stock-write": {
+      "types": "./dist/tally-stock-write.d.ts",
+      "import": "./dist/tally-stock-write.js"
+    },
+    "./tally-vouchers": {
+      "types": "./dist/tally-vouchers.d.ts",
+      "import": "./dist/tally-vouchers.js"
+    },
+    "./tally-commands": {
+      "types": "./dist/tally-commands.d.ts",
+      "import": "./dist/tally-commands.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "decimal.js": "^10.4.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.12"
+  }
+}

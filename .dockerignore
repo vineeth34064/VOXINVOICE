@@ -1,0 +1,9 @@
+.git
+.codex-attachments
+**/node_modules
+**/.env*
+**/dist
+**/dist-electron
+**/generated-pdfs
+**/uploads
+**/coverage

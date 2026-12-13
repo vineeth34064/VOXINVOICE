@@ -1,0 +1,490 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleType {
+  OWNER
+  STAFF
+  ACCOUNTANT
+}
+
+enum CustomerStatus {
+  ACTIVE
+  INACTIVE
+  UNVERIFIED
+}
+
+enum DraftStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  POSTING
+  POSTED
+  POSTING_UNKNOWN
+  FAILED
+}
+
+enum ApprovalDecision {
+  APPROVED
+  REJECTED
+}
+
+enum VoucherVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  UNKNOWN
+}
+
+enum CommunicationChannel {
+  EMAIL
+  WHATSAPP
+}
+
+enum CommunicationStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+model Business {
+  id                  String   @id @default(uuid()) @db.Uuid
+  name                String
+  legalName           String
+  gstin               String?
+  address             String
+  state               String
+  stateCode           String   @db.VarChar(2)
+  phone               String?
+  email               String?
+  bankDetails         String?
+  invoiceFooter       String?
+  tallyCompanyName    String?
+  defaultVoucherType  String   @default("Sales")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  users              User[]
+  roles              Role[]
+  devices            Device[]
+  customers          Customer[]
+  products           Product[]
+  priceRecords       PriceRecord[]
+  taxConfigurations  TaxConfiguration[]
+  invoiceDrafts      InvoiceDraft[]
+  approvals          Approval[]
+  tallyConnections   TallyConnection[]
+  tallyVouchers      TallyVoucher[]
+  communications     Communication[]
+  auditLogs          AuditLog[]
+  systemSettings     SystemSetting[]
+  notificationEvents NotificationEvent[]
+  integrationErrors  IntegrationError[]
+
+  @@map("businesses")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  businessId  String   @db.Uuid
+  name        RoleType
+  description String?
+  createdAt   DateTime @default(now())
+
+  business    Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  permissions Permission[]
+  users       User[]
+
+  @@unique([businessId, name])
+  @@map("roles")
+}
+
+model Permission {
+  id       String @id @default(uuid()) @db.Uuid
+  roleId   String @db.Uuid
+  resource String
+  action   String
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, resource, action])
+  @@map("permissions")
+}
+
+model User {
+  id                  String    @id @default(uuid()) @db.Uuid
+  businessId          String    @db.Uuid
+  roleId              String    @db.Uuid
+  email               String    @unique
+  fullName            String
+  passwordHash        String
+  mfaEnabled          Boolean   @default(false)
+  mfaSecretEncrypted  String?
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  isActive            Boolean   @default(true)
+  consentAcceptedAt   DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  business           Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  role               Role                @relation(fields: [roleId], references: [id])
+  devices            Device[]
+  createdDrafts      InvoiceDraft[]      @relation("DraftCreator")
+  approvals          Approval[]
+  auditLogs          AuditLog[]
+  notificationEvents NotificationEvent[]
+
+  @@index([businessId])
+  @@map("users")
+}
+
+model Device {
+  id           String    @id @default(uuid()) @db.Uuid
+  businessId   String    @db.Uuid
+  userId       String?   @db.Uuid
+  deviceName   String
+  deviceType   String    // DESKTOP_CLIENT | TALLY_CONNECTOR
+  secretHash   String?
+  isRevoked    Boolean   @default(false)
+  lastSeenAt   DateTime?
+  registeredAt DateTime  @default(now())
+
+  business          Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user              User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  connectorSessions ConnectorSession[]
+
+  @@index([businessId, deviceType])
+  @@map("devices")
+}
+
+model Customer {
+  id              String         @id @default(uuid()) @db.Uuid
+  businessId      String         @db.Uuid
+  tallyLedgerId   String?
+  name            String
+  contactPerson   String?
+  mobile          String?
+  email           String?
+  billingAddress  String
+  shippingAddress String?
+  gstin           String?
+  state           String
+  stateCode       String         @db.VarChar(2)
+  customerType    String         @default("B2B")
+  creditTerms     String?
+  status          CustomerStatus @default(ACTIVE)
+  lastSyncedAt    DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  business      Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  invoiceDrafts InvoiceDraft[]
+
+  @@index([businessId, name])
+  @@index([businessId, mobile])
+  @@unique([businessId, tallyLedgerId])
+  @@map("customers")
+}
+
+model TaxConfiguration {
+  id             String   @id @default(uuid()) @db.Uuid
+  businessId     String   @db.Uuid
+  name           String
+  gstRatePercent Decimal  @db.Decimal(5, 2)
+  cgstLedgerName String
+  sgstLedgerName String
+  igstLedgerName String
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  products Product[]
+
+  @@unique([businessId, name])
+  @@map("tax_configurations")
+}
+
+model Product {
+  id                 String    @id @default(uuid()) @db.Uuid
+  businessId         String    @db.Uuid
+  taxConfigurationId String?   @db.Uuid
+  sku                String
+  name               String
+  description        String?
+  tallyStockItemId   String?
+  hsnCode            String
+  unit               String
+  gstRatePercent     Decimal   @db.Decimal(5, 2)
+  sellingPrice       Decimal   @db.Decimal(14, 2)
+  catalogPriceMissing Boolean  @default(false)
+  purchasePrice      Decimal?  @db.Decimal(14, 2)
+  reorderThreshold   Decimal?  @db.Decimal(14, 4)
+  stockQuantity      Decimal   @default(0) @db.Decimal(14, 4)
+  category           String    @default("Fertilizer")
+  brand              String?
+  isActive           Boolean   @default(true)
+  lastSyncedAt       DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  business         Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  taxConfiguration TaxConfiguration? @relation(fields: [taxConfigurationId], references: [id], onDelete: SetNull)
+  priceRecords     PriceRecord[]
+  invoiceItems     InvoiceItem[]
+
+  @@unique([businessId, sku])
+  @@index([businessId, name])
+  @@map("products")
+}
+
+model PriceRecord {
+  id            String   @id @default(uuid()) @db.Uuid
+  businessId    String   @db.Uuid
+  productId     String   @db.Uuid
+  sellingPrice  Decimal  @db.Decimal(14, 2)
+  purchasePrice Decimal? @db.Decimal(14, 2)
+  source        String   // TALLY_SYNC | MANUAL_UPDATE
+  effectiveFrom DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([businessId, productId, effectiveFrom])
+  @@map("price_records")
+}
+
+model InvoiceDraft {
+  id                    String      @id @default(uuid()) @db.Uuid
+  businessId            String      @db.Uuid
+  customerId            String      @db.Uuid
+  createdByUserId       String      @db.Uuid
+  correlationId         String      @db.Uuid
+  version               Int         @default(1)
+  status                DraftStatus @default(DRAFT)
+  supplyType            String      // INTRA_STATE | INTER_STATE
+  subtotalGross         Decimal     @db.Decimal(14, 2)
+  totalLineDiscount     Decimal     @db.Decimal(14, 2)
+  invoiceDiscountAmount Decimal     @default(0) @db.Decimal(14, 2)
+  taxableSubtotal       Decimal     @db.Decimal(14, 2)
+  cgstTotal             Decimal     @db.Decimal(14, 2)
+  sgstTotal             Decimal     @db.Decimal(14, 2)
+  igstTotal             Decimal     @db.Decimal(14, 2)
+  totalTax              Decimal     @db.Decimal(14, 2)
+  additionalCharges     Decimal     @default(0) @db.Decimal(14, 2)
+  roundingAdjustment    Decimal     @default(0) @db.Decimal(14, 2)
+  grandTotal            Decimal     @db.Decimal(14, 2)
+  paymentTerms          String?
+  notes                 String?
+  voiceTranscript       String?
+  usesOwnerPricing      Boolean     @default(false)
+  contentHash           String      @db.VarChar(64)
+  pdfPath               String?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer       Customer        @relation(fields: [customerId], references: [id])
+  createdBy      User            @relation("DraftCreator", fields: [createdByUserId], references: [id])
+  items          InvoiceItem[]
+  approvals      Approval[]
+  tallyVoucher   TallyVoucher?
+  communications Communication[]
+
+  @@index([businessId, status, createdAt])
+  @@index([businessId, createdAt, id])
+  @@index([correlationId])
+  @@map("invoice_drafts")
+}
+
+model InvoiceItem {
+  id              String  @id @default(uuid()) @db.Uuid
+  draftId         String  @db.Uuid
+  productId       String  @db.Uuid
+  sku             String
+  productName     String
+  hsnCode         String
+  unit            String
+  quantity        Decimal @db.Decimal(14, 4)
+  unitPrice       Decimal @db.Decimal(14, 2)
+  discountPercent Decimal @default(0) @db.Decimal(5, 2)
+  discountAmount  Decimal @default(0) @db.Decimal(14, 2)
+  taxableValue    Decimal @db.Decimal(14, 2)
+  gstRatePercent  Decimal @db.Decimal(5, 2)
+  cgstAmount      Decimal @db.Decimal(14, 2)
+  sgstAmount      Decimal @db.Decimal(14, 2)
+  igstAmount      Decimal @db.Decimal(14, 2)
+  lineTotal       Decimal @db.Decimal(14, 2)
+
+  draft   InvoiceDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  product Product      @relation(fields: [productId], references: [id])
+
+  @@index([draftId])
+  @@map("invoice_items")
+}
+
+model Approval {
+  id              String           @id @default(uuid()) @db.Uuid
+  businessId      String           @db.Uuid
+  draftId         String           @db.Uuid
+  approvedById    String           @db.Uuid
+  draftVersion    Int
+  approvedHash    String           @db.VarChar(64)
+  decision        ApprovalDecision
+  comment         String?
+  isInvalidated   Boolean          @default(false)
+  createdAt       DateTime         @default(now())
+
+  business   Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  draft      InvoiceDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  approvedBy User         @relation(fields: [approvedById], references: [id])
+
+  @@index([draftId, draftVersion, isInvalidated])
+  @@map("approvals")
+}
+
+model TallyConnection {
+  id                 String    @id @default(uuid()) @db.Uuid
+  businessId         String    @db.Uuid
+  loadedCompanyName  String?
+  tallyVersion       String?
+  isTallyAvailable   Boolean   @default(false)
+  lastCheckedAt      DateTime?
+  lastSyncAt         DateTime?
+  updatedAt          DateTime  @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId])
+  @@map("tally_connections")
+}
+
+model ConnectorSession {
+  id             String    @id @default(uuid()) @db.Uuid
+  deviceId       String    @db.Uuid
+  connectedAt    DateTime  @default(now())
+  lastHeartbeat  DateTime  @default(now())
+  disconnectedAt DateTime?
+  ipAddress      String?
+  status         String    @default("ONLINE") // ONLINE | OFFLINE
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, status])
+  @@map("connector_sessions")
+}
+
+model TallyVoucher {
+  id                 String                    @id @default(uuid()) @db.Uuid
+  businessId         String                    @db.Uuid
+  draftId            String                    @unique @db.Uuid
+  idempotencyKey     String                    @unique @db.Uuid
+  voucherNumber      String?
+  voucherGuid        String?
+  voucherDate        DateTime                  @default(now())
+  verificationStatus VoucherVerificationStatus @default(PENDING)
+  rawResponseSummary String?
+  postedAt           DateTime                  @default(now())
+  verifiedAt         DateTime?
+
+  business Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  draft    InvoiceDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, voucherNumber])
+  @@map("tally_vouchers")
+}
+
+model Communication {
+  id                String               @id @default(uuid()) @db.Uuid
+  businessId        String               @db.Uuid
+  draftId           String               @db.Uuid
+  channel           CommunicationChannel
+  recipient         String
+  status            CommunicationStatus  @default(PENDING)
+  providerMessageId String?
+  errorMessage      String?
+  retryCount        Int                  @default(0)
+  sentAt            DateTime?
+  createdAt         DateTime             @default(now())
+
+  business Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  draft    InvoiceDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@index([draftId, channel])
+  @@map("communications")
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  businessId    String   @db.Uuid
+  userId        String?  @db.Uuid
+  correlationId String?  @db.Uuid
+  action        String
+  entityType    String
+  entityId      String?
+  metadata      Json?
+  ipAddress     String?
+  createdAt     DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([businessId, createdAt])
+  @@index([correlationId])
+  @@map("audit_logs")
+}
+
+model SystemSetting {
+  id          String   @id @default(uuid()) @db.Uuid
+  businessId  String   @db.Uuid
+  key         String
+  value       Json
+  updatedAt   DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, key])
+  @@map("system_settings")
+}
+
+model NotificationEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  businessId String  @db.Uuid
+  userId    String?  @db.Uuid
+  type      String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([businessId, isRead, createdAt])
+  @@map("notification_events")
+}
+
+model IntegrationError {
+  id               String   @id @default(uuid()) @db.Uuid
+  businessId       String   @db.Uuid
+  correlationId    String?  @db.Uuid
+  errorCode        String
+  category         String
+  userMessage      String
+  technicalDetails String?
+  retryEligible    Boolean  @default(false)
+  resolved         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId, resolved, createdAt])
+  @@map("integration_errors")
+}

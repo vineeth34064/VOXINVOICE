@@ -1,0 +1,94 @@
+{
+  "name": "@voxinvoice/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:preview": "vite --host 127.0.0.1",
+    "dev:local": "vite --host 127.0.0.1",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "pnpm build:renderer && pnpm build:electron",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:mobile": "playwright test",
+    "package:win": "pnpm build && electron-builder --win"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.38.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-tabs": "^1.2.1",
+    "@react-three/fiber": "9.8.2",
+    "@rive-app/react-canvas": "4.41.0",
+    "@splinetool/react-spline": "4.2.0",
+    "@splinetool/runtime": "2.0.225",
+    "@tanstack/react-table": "^8.21.3",
+    "@theatre/core": "0.7.2",
+    "@voxinvoice/shared": "workspace:*",
+    "animejs": "^4.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.4.7",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.29",
+    "lottie-react": "^3.1.2",
+    "lucide-react": "^0.475.0",
+    "motion": "^14.14.0",
+    "ogl": "1.0.11",
+    "p5": "2.4.0",
+    "pixi.js": "8.23.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.7.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.12"
+  },
+  "build": {
+    "appId": "com.voxinvoice.ai.desktop",
+    "productName": "VOXINVOICE AI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "VOXINVOICE-AI-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
