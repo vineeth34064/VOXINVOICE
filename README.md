@@ -4,6 +4,10 @@ VoxInvoice turns voice commands, typed instructions, and scanned bills into edit
 
 ![VoxInvoice sign-in with business registration and a TallyPrime invoicing workspace](docs/images/sign-in.webp)
 
+## New to VoxInvoice?
+
+Start with the [beginner’s user guide](docs/USER_GUIDE.md). It walks you through signing in, making your first practice invoice, scanning a bill, and downloading a PDF. If you are installing VoxInvoice for your business, see [Install](#install).
+
 ## How billing works
 
 1. **Create your workspace.** On the sign-in page, choose **Create a business account**. Enter your business billing details and the exact company name shown in TallyPrime.
