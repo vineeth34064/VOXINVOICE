@@ -4,6 +4,18 @@ VoxInvoice turns voice commands, typed instructions, and scanned bills into edit
 
 ![VoxInvoice sign-in with business registration and a TallyPrime invoicing workspace](docs/images/sign-in.webp)
 
+## See VoxInvoice in action
+
+These screenshots use the sample workspace.
+
+| Dashboard | Voice Workspace |
+| --- | --- |
+| [![Dashboard showing billing activity and workspace shortcuts](docs/images/voxinvoice/01-dashboard.webp)](docs/images/voxinvoice/01-dashboard.webp) | [![Voice Workspace showing recording and invoice command controls](docs/images/voxinvoice/02-voice-workspace.webp)](docs/images/voxinvoice/02-voice-workspace.webp) |
+
+| Bill Scanner | Products & Inventory |
+| --- | --- |
+| [![Bill Scanner showing camera capture, upload, and invoice review](docs/images/voxinvoice/03-bill-scanner.webp)](docs/images/voxinvoice/03-bill-scanner.webp) | [![Products and Inventory showing sample items and stock levels](docs/images/voxinvoice/04-products-and-inventory.webp)](docs/images/voxinvoice/04-products-and-inventory.webp) |
+
 ## New to VoxInvoice?
 
 Start with the [beginner’s user guide](docs/USER_GUIDE.md). It walks you through signing in, making your first practice invoice, scanning a bill, and downloading a PDF. If you are installing VoxInvoice for your business, see [Install](#install).
